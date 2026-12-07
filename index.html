@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manoj Kumar P – PHP Developer & ERP Specialist</title>
+<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A87A10'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z'/%3E%3C/svg%3E" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ----- modern reset & base ----- */
+:root{
+  --bg: #f0f4fa;
+  --card: rgba(255,255,255,0.8);
+  --card-solid: #ffffff;
+  --card2: #e9edf5;
+  --ink: #1a1f2e;
+  --muted: #5b6378;
+  --line: #dbe0eb;
+  --accent: #b8860b;
+  --accent-light: #f5e6c8;
+  --glow: rgba(184,134,11,0.15);
+  --shadow: 0 20px 40px -12px rgba(20,25,45,0.18);
+  --font: 'Inter', 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --radius: 24px;
+  box-sizing: border-box;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0e1117;
+    --card: rgba(28,32,42,0.75);
+    --card-solid: #1e222d;
+    --card2: #2a2f3e;
+    --ink: #f2f5fc;
+    --muted: #a0a8bd;
+    --line: #363d4e;
+    --accent: #ffdb70;
+    --accent-light: #3a3320;
+    --glow: rgba(255,219,112,0.1);
+    --shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    color-scheme: dark;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background: var(--bg);
+  background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop&monochrome=1&blur=2');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+  color: var(--ink);
+  font: 400 15px/1.7 var(--font);
+  padding: 12px 12px 96px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s, color 0.3s;
+}
+@media (prefers-color-scheme: dark){
+  body {
+    background-image: url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=2069&auto=format&fit=crop&monochrome=1&blur=2');
+    background-blend-mode: soft-light;
+  }
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform 0.2s}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.3;letter-spacing:-0.02em}
+p{margin:0}
+main{max-width:1200px;margin:0 auto;display:grid;gap:20px;align-items:start;position:relative;z-index:1}
+
+/* ----- SIDEBAR ----- */
+.sidebar{
+  background: var(--card);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s, border-color 0.3s;
+}
+.sidebar:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -16px rgba(20,25,45,0.3);
+  border-color: var(--accent);
+}
+.s-top{display:flex;align-items:center;gap:16px;position:relative}
+.avatar{
+  width:80px;height:80px;border-radius:22px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  border: 2px solid rgba(255,255,255,0.4);
+  display:grid;place-items:center;
+  font-size:28px;font-weight:600;color:#fff;
+  flex:none;
+  box-shadow: 0 8px 20px -6px var(--glow);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+}
+.avatar:hover{ transform: scale(1.05) rotate(-3deg); box-shadow: 0 12px 28px -6px var(--accent); }
+.name{font-size:20px;letter-spacing:-0.3px}
+.job{
+  display:inline-block;margin-top:6px;
+  background: var(--card2);
+  padding:4px 14px;border-radius:20px;
+  font-size:12px;font-weight:500;
+  border: 1px solid var(--line);
+  transition: background 0.3s, border-color 0.3s;
+}
+.job:hover{ background: var(--accent-light); border-color: var(--accent); }
+.more-btn{
+  position:absolute;top:-16px;right:-16px;
+  padding:10px 14px;border-radius:0 20px 0 18px;
+  background: var(--card2);color: var(--accent);
+  font-size:12px;display:flex;gap:4px;align-items:center;
+  border: 1px solid var(--line);
+  transition: background 0.3s, border-color 0.3s, transform 0.2s;
+}
+.more-btn:hover{ background: var(--accent-light); border-color: var(--accent); transform: scale(1.02); }
+.more-btn span{display:none}
+.s-more{max-height:0;overflow:hidden;opacity:0;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.3s}
+.sidebar.open .s-more{max-height:520px;opacity:1}
+.sep{height:1px;background:var(--line);margin:16px 0;opacity:0.6}
+.contacts{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.contact{display:flex;gap:14px;align-items:center;min-width:0}
+.ibox{
+  width:42px;height:42px;border-radius:12px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  display:grid;place-items:center;
+  color: var(--accent);font-size:18px;flex:none;
+  transition: background 0.3s, border-color 0.3s, transform 0.25s, box-shadow 0.3s;
+}
+.contact:hover .ibox{ background: var(--accent-light); border-color: var(--accent); transform: scale(1.08); box-shadow: 0 6px 16px -6px var(--accent); }
+.contact:hover .ico{ transform: rotate(6deg); }
+.contact small{display:block;font-size:11px;color:var(--muted);text-transform:none;letter-spacing:0.3px}
+.contact a,.contact address{
+  font-size:13px;font-style:normal;color:var(--ink);
+  text-decoration:none;word-break:break-word;
+  transition: color 0.25s;
+}
+.contact a:hover{ color: var(--accent); }
+
+/* ----- CONTENT ----- */
+.content{
+  background: var(--card);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 16px 24px;
+  position: relative;
+  min-width: 0;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.content:hover{ box-shadow: 0 28px 50px -16px rgba(20,25,45,0.3); border-color: rgba(255,255,255,0.4); }
+
+/* ----- TABS ----- */
+.tabs{
+  position:fixed;left:12px;right:12px;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:10;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  display:flex;justify-content:center;
+  padding: 0 8px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.tabs button{
+  padding:16px 14px;font-size:13px;font-weight:500;
+  color: var(--muted);
+  transition: color 0.25s, transform 0.2s;
+  position: relative;
+}
+.tabs button::after{
+  content: '';
+  position: absolute;
+  bottom: 8px; left: 50%; transform: translateX(-50%) scaleX(0);
+  width: 20px; height: 2px; background: var(--accent); border-radius: 2px;
+  transition: transform 0.25s;
+}
+.tabs button:hover{ color: var(--ink); }
+.tabs button:hover::after{ transform: translateX(-50%) scaleX(0.6); }
+.tabs button.on{ color: var(--accent); }
+.tabs button.on::after{ transform: translateX(-50%) scaleX(1); }
+
+.page{display:none}
+.page.on{display:block;animation: fadeSlide 0.45s cubic-bezier(0.4,0,0.2,1)}
+@keyframes fadeSlide{ from{opacity:0; transform: translateY(10px)} to{opacity:1; transform: translateY(0)} }
+
+.title{
+  font-size:28px;position:relative;
+  padding-bottom:12px;margin-bottom:24px;
+  letter-spacing:-0.5px;
+}
+.title::after{
+  content:"";position:absolute;left:0;bottom:0;
+  width:36px;height:4px;background: var(--accent);
+  border-radius:4px;
+  transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.title:hover::after{ width: 80px; }
+
+.h3{font-size:22px;margin:32px 0 18px;letter-spacing:-0.3px}
+.text p{color:var(--muted);margin-bottom:16px;max-width:70ch;line-height:1.8}
+
+/* ----- CARDS & GRID ----- */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.card{
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s, border-color 0.3s, background 0.3s;
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 20px 30px -12px rgba(20,25,45,0.2);
+  border-color: var(--accent);
+  background: var(--card-solid);
+}
+.card h4{font-size:16px;margin-bottom:8px;letter-spacing:-0.2px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.card .ibox{margin-bottom:14px; transition: transform 0.3s, background 0.3s;}
+.card:hover .ibox{ transform: scale(1.1) rotate(-4deg); background: var(--accent-light); border-color: var(--accent); }
+
+.facts{margin:0;display:grid;gap:0}
+.facts div{
+  display:flex;justify-content:space-between;gap:14px;
+  padding:14px 4px;border-bottom:1px solid var(--line);
+  transition: background 0.25s, padding-left 0.25s;
+}
+.facts div:hover{ background: var(--glow); padding-left: 12px; border-radius: 8px; }
+.facts div:last-child{border:0}
+.facts dt{color:var(--muted);font-weight:400}
+.facts dd{margin:0;font-weight:500;text-align:right}
+
+/* ----- TIMELINE ----- */
+.tl-head{display:flex;align-items:center;gap:16px;margin:34px 0 20px}
+.tl-head h3{font-size:24px;letter-spacing:-0.4px}
+.tl{list-style:none;margin:0 0 0 45px;padding:0;position:relative}
+.tl li{position:relative;padding-left:22px;margin-bottom:28px}
+.tl li:last-child{margin-bottom:0}
+.tl::before{content:"";position:absolute;left:-30px;top:-20px;bottom:0;width:2px;background: linear-gradient(to bottom, var(--accent), var(--line));}
+.tl li::before{
+  content:"";position:absolute;left:-34px;top:8px;
+  width:10px;height:10px;border-radius:50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--glow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tl li:hover::before{ transform: scale(1.3); box-shadow: 0 0 0 8px var(--glow); }
+.tl h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.tl .date{color:var(--accent);font-weight:500;font-size:13px}
+.tl .sub{display:block;color:var(--muted);font-size:13px;margin:4px 0 10px}
+.tl ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:8px;max-width:70ch;line-height:1.7}
+.tl ul li::before{ display: none; } /* remove timeline dot for nested ul */
+
+/* ----- TAGS ----- */
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  padding:5px 14px;border-radius:20px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  font-size:13px;font-weight:400;
+  transition: background 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+  cursor: default;
+}
+.tag:hover{
+  background: var(--accent-light);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -6px var(--accent);
+}
+.skill-row{padding:18px 0;border-bottom:1px solid var(--line)}
+.skill-row:last-child{border:0}
+.skill-row h4{font-size:14px;font-weight:600;margin-bottom:12px;color:var(--accent);letter-spacing:0.2px;text-transform:uppercase;}
+
+/* ----- PROJECT ----- */
+.proj{
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.proj:hover{ transform: translateY(-4px); box-shadow: 0 20px 36px -14px rgba(0,0,0,0.15); border-color: var(--accent); }
+.proj .date{color:var(--accent);font-size:13px;font-weight:500}
+.proj h3{font-size:22px;margin:6px 0 12px;letter-spacing:-0.3px}
+.proj>p{color:var(--muted);margin-bottom:20px;line-height:1.8}
+.proj ul{margin:0 0 22px;padding-left:18px;color:var(--muted);display:grid;gap:10px;line-height:1.7}
+.proj ul li::marker{ color: var(--accent); }
+
+/* ----- CONTACT ----- */
+.info-row{display:grid;gap:16px;margin-bottom:12px}
+.info-row .card{
+  display:flex;gap:16px;align-items:center;padding:18px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.info-row .card:hover{ transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 24px -10px rgba(0,0,0,0.12); }
+.info-row small{display:block;color:var(--muted);font-size:12px;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:2px}
+.info-row a,.info-row strong{font-weight:500;font-size:14px;text-decoration:none;word-break:break-word;transition: color 0.25s;}
+.info-row a:hover{ color: var(--accent); }
+
+form{display:grid;gap:16px}
+.two{display:grid;gap:16px}
+.in{
+  width:100%;padding:14px 20px;
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size:14px;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.in::placeholder{ color: var(--muted); opacity: 0.7; }
+.in:focus{ border-color: var(--accent); outline:0; box-shadow: 0 0 0 4px var(--glow); background: var(--card-solid); }
+textarea.in{min-height:130px;max-height:220px;resize:vertical}
+
+.send{
+  justify-self:end;display:flex;gap:10px;align-items:center;
+  padding:14px 26px;border-radius:16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size:14px;font-weight:500;
+  box-shadow: 0 8px 20px -8px var(--accent);
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s, opacity 0.25s, background 0.25s;
+}
+.send:hover:not(:disabled){
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 28px -8px var(--accent);
+  background: #a0740a;
+}
+.send:active:not(:disabled){ transform: translateY(0) scale(0.98); }
+.send:disabled{
+  opacity:0.5;cursor:not-allowed;
+  background: var(--muted);
+  box-shadow: none;
+}
+.note{color:var(--muted);font-size:13px;opacity:0.8;text-align:right;}
+
+/* ----- RESPONSIVE ----- */
+@media (min-width:580px){
+  body{padding:24px 24px 96px;}
+  .more-btn{border-radius:0 20px 0 20px;padding:10px 18px;}
+  .more-btn span{display:block;}
+  .cards.c2{grid-template-columns:1fr 1fr;}
+  .two{grid-template-columns:1fr 1fr;}
+  .info-row{grid-template-columns:1fr 1fr;}
+  .content{padding:32px 32px 36px;}
+  .avatar{width:100px;height:100px;font-size:34px;border-radius:26px;}
+  .name{font-size:24px;}
+  .title{font-size:32px;}
+  .proj{padding:32px;}
+}
+@media (min-width:1024px){
+  body{padding:60px 24px;}
+  main{grid-template-columns:320px 1fr;gap:28px;}
+  .sidebar{position:sticky;top:60px;padding:32px;}
+  .s-top{flex-direction:column;text-align:center;gap:20px;}
+  .more-btn{display:none;}
+  .s-more{max-height:none;opacity:1;}
+  .avatar{width:120px;height:120px;border-radius:32px;font-size:40px;}
+  .name{font-size:24px;}
+  .tabs{
+    position:absolute;top:0;right:0;left:auto;bottom:auto;
+    border-radius:0 24px 0 24px;
+    border-width:0 0 1px 1px;
+    box-shadow:none;padding:0 24px;
+    background: var(--card);
+  }
+  .tabs button{padding:22px 16px;font-size:14px;}
+  .tabs button::after{ bottom: 12px; }
+  .content{padding:48px;padding-top:64px;}
+  body{padding-bottom:60px;}
+  .title{font-size:38px;}
+  .title::after{ height:5px; width: 44px; }
+  .cards.c3{grid-template-columns:1fr 1fr 1fr;}
+  .proj{padding:40px;}
+  .proj h3{font-size:26px;}
+  .tl-head h3{font-size:28px;}
+  .h3{font-size:24px;}
+  .info-row{grid-template-columns:1fr 1fr 1fr;}
+}
+@media (max-width:1023px){.cards.c3{grid-template-columns:1fr;}}
+@media (min-width:580px) and (max-width:1023px){.cards.c3{grid-template-columns:1fr 1fr;}}
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .page.on{animation: none;}
+  .s-more{transition: none;}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-11 11M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+</svg>
+
+<main>
+  <aside class="sidebar" id="sidebar">
+    <div class="s-top">
+      <div class="avatar" aria-hidden="true">MK</div>
+      <div>
+        <h1 class="name">Manoj Kumar P</h1>
+        <p class="job">PHP Developer | ERP Specialist</p>
+      </div>
+      <button class="more-btn" id="moreBtn" aria-expanded="false"><span>Show contacts</span><svg class="ico"><use href="#i-chev"/></svg></button>
+    </div>
+    <div class="s-more">
+      <div class="sep"></div>
+      <ul class="contacts">
+        <li class="contact"><div class="ibox"><svg class="ico"><use href="#i-mail"/></svg></div><div><small>Email</small><a href="mailto:poolamanojkumar524@hotmail.com">poolamanojkumar524@hotmail.com</a></div></li>
+        <li class="contact"><div class="ibox"><svg class="ico"><use href="#i-phone"/></svg></div><div><small>Phone</small><a href="tel:+919700463329">+91 9700463329</a></div></li>
+        <li class="contact"><div class="ibox"><svg class="ico"><use href="#i-pin"/></svg></div><div><small>Location</small><address>Punganur, Andhra Pradesh, India</address></div></li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="content">
+    <nav class="tabs" aria-label="Main">
+      <button data-tab="about" class="on">About</button>
+      <button data-tab="resume">Resume</button>
+      <button data-tab="project">Project</button>
+      <button data-tab="contact">Contact</button>
+    </nav>
+
+    <article class="page on" id="p-about">
+      <h2 class="title">About me</h2>
+      <div class="text">
+        <p>I’m a PHP developer with 7 years of experience developing, maintaining and improving ERP systems, including one year as a Technical Support Engineer. I deliver reliable technical solutions and dependable support for ERP platforms.</p>
+        <p>I enjoy turning messy problems into simple, working code. Most of my work is in education, on the @CAMPUS platform, where I led the migration of the PHP codebase from 5.3 to 8.1.</p>
+      </div>
+      <h3 class="h3">Quick facts</h3>
+      <dl class="facts">
+        <div><dt>Experience</dt><dd>7 years</dd></div>
+        <div><dt>Specialty</dt><dd>Education ERP</dd></div>
+        <div><dt>Main stack</dt><dd>PHP, MySQL</dd></div>
+        <div><dt>Education</dt><dd>B.Tech, Computer Science</dd></div>
+        <div><dt>Languages</dt><dd>English, Hindi, Telugu, Kannada</dd></div>
+      </dl>
+      <h3 class="h3">ERP modules I work on</h3>
+      <ul class="cards c2 c3">
+        <li class="card"><div class="ibox"><svg class="ico"><use href="#i-grid"/></svg></div><h4>Students</h4><p>Real-time attendance, exam schedules and grades, with built-in reports.</p></li>
+        <li class="card"><div class="ibox"><svg class="ico"><use href="#i-grid"/></svg></div><h4>Staff</h4><p>Staff management and handling modules.</p></li>
+        <li class="card"><div class="ibox"><svg class="ico"><use href="#i-grid"/></svg></div><h4>Exams and discipline</h4><p>Examination handling, exam scheduling and discipline management.</p></li>
+        <li class="card"><div class="ibox"><svg class="ico"><use href="#i-grid"/></svg></div><h4>Finance and academics</h4><p>Contributions to the finance and academic operations of the platform.</p></li>
+        <li class="card"><div class="ibox"><svg class="ico"><use href="#i-grid"/></svg></div><h4>Tasks and complaints</h4><p>Task management and complaint handling workflows.</p></li>
+        <li class="card"><div class="ibox"><svg class="ico"><use href="#i-grid"/></svg></div><h4>Mobile and integrations</h4><p>RESTful APIs for the mobile app and for automated data transfer with external systems.</p></li>
+      </ul>
+    </article>
+
+    <article class="page" id="p-resume">
+      <h2 class="title">Resume</h2>
+      <div class="tl-head"><div class="ibox"><svg class="ico"><use href="#i-book"/></svg></div><h3>Education</h3></div>
+      <ol class="tl">
+        <li><h4>B.Tech, Computer Science and Engineering</h4><span class="date">Sep 2014 – May 2018</span><span class="sub">Tirupati, India</span></li>
+      </ol>
+      <div class="tl-head"><div class="ibox"><svg class="ico"><use href="#i-case"/></svg></div><h3>Experience</h3></div>
+      <ol class="tl">
+        <li>
+          <h4>PHP Developer</h4><span class="date">Jan 2021 – present</span>
+          <span class="sub">Azure End to End Solutions Pvt. Ltd, Bengaluru</span>
+          <ul>
+            <li>Troubleshoot technical issues in the production environment.</li>
+            <li>Develop and optimize core modules of the education ERP platform.</li>
+            <li>Integrate RESTful APIs for communication with external systems.</li>
+            <li>Add PHP-based features and optimize server-side code to improve website functionality.</li>
+            <li>Plan, code and deploy web applications with PHP, MySQL and JavaScript.</li>
+            <li>Led the migration of the PHP codebase from 5.3 to 8.1.</li>
+            <li>Cut page load times by optimizing HTML, CSS and JavaScript.</li>
+            <li>Built landing pages in HTML and CSS that work across browsers.</li>
+            <li>Automated routine tasks with PHP scripts to save the team time.</li>
+            <li>Tested and validated integrations with external systems and APIs.</li>
+            <li>Passed client changes and updates to the team to keep work on track.</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Trainee and Technical Support Engineer</h4><span class="date">Dec 2019 – Dec 2020</span>
+          <span class="sub">Azure End to End Solutions Pvt. Ltd, Bengaluru</span>
+          <ul>
+            <li>Gave technical support for the ERP platform, resolving issues with user management, data integrity and system workflows.</li>
+            <li>Helped clients remotely so software problems were resolved on time.</li>
+            <li>Fixed server errors, PHP code bugs and database inconsistencies.</li>
+            <li>Explained technical topics in plain language for non-technical users.</li>
+            <li>Trained users on complaint management, exam scheduling and report generation.</li>
+            <li>Documented faults and bugs for the development team to fix in updates.</li>
+            <li>Wrote troubleshooting guides for internal use.</li>
+            <li>Worked with cross-functional teams on fixes for recurring technical problems.</li>
+            <li>Recognized by management for consistently high service quality.</li>
+          </ul>
+        </li>
+      </ol>
+      <h3 class="h3">My skills</h3>
+      <div class="card" style="padding:6px 24px">
+        <div class="skill-row"><h4>Backend</h4><div class="tags"><span class="tag">PHP</span><span class="tag">RESTful APIs</span><span class="tag">MySQL</span></div></div>
+        <div class="skill-row"><h4>Frontend</h4><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div></div>
+        <div class="skill-row"><h4>Tools and formats</h4><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">AJAX</span><span class="tag">JSON</span><span class="tag">XML</span></div></div>
+        <div class="skill-row"><h4>ERP practices</h4><div class="tags"><span class="tag">Production troubleshooting</span><span class="tag">Code migration</span><span class="tag">Performance tuning</span><span class="tag">API testing</span><span class="tag">API documentation</span><span class="tag">Task automation</span><span class="tag">User training</span></div></div>
+        <div class="skill-row"><h4>Languages</h4><div class="tags"><span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Telugu</span><span class="tag">Kannada</span></div></div>
+      </div>
+    </article>
+
+    <article class="page" id="p-project">
+      <h2 class="title">Featured project</h2>
+      <div class="proj">
+        <span class="date">Dec 2019 – present</span>
+        <h3>@CAMPUS: Integrated Education Management Software</h3>
+        <p>An ERP for educational institutions. It covers student and staff management, finance, academics, tasks, complaints and exam scheduling.</p>
+        <ul>
+          <li>Built a student management system with real-time updates on attendance, exam schedules and grades, plus built-in reports.</li>
+          <li>Led the migration of the PHP codebase from 5.3 to 8.1, improving compatibility and performance.</li>
+          <li>Built and optimized core modules for discipline, examinations, staff and students.</li>
+          <li>Built and maintained RESTful APIs for the mobile app, for smooth data exchange.</li>
+          <li>Worked with mobile developers on requirements and API performance, which made the app more responsive.</li>
+          <li>Tested and documented the APIs so front-end teams could integrate easily.</li>
+          <li>Automated routine tasks with PHP scripts, saving the development team time.</li>
+          <li>Cut page load times by optimizing HTML, CSS and JavaScript.</li>
+        </ul>
+        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">REST APIs</span></div>
+      </div>
+    </article>
+
+    <article class="page" id="p-contact">
+      <h2 class="title">Contact</h2>
+      <div class="info-row">
+        <div class="card"><div class="ibox"><svg class="ico"><use href="#i-phone"/></svg></div><div><small>Phone</small><a href="tel:+919700463329">+91 9700463329</a></div></div>
+        <div class="card"><div class="ibox"><svg class="ico"><use href="#i-mail"/></svg></div><div><small>Email</small><a href="mailto:poolamanojkumar524@hotmail.com">poolamanojkumar524@hotmail.com</a></div></div>
+        <div class="card"><div class="ibox"><svg class="ico"><use href="#i-pin"/></svg></div><div><small>Location</small><strong>Punganur, Andhra Pradesh, India</strong></div></div>
+      </div>
+      <h3 class="h3">Send a message</h3>
+      <form id="form">
+        <div class="two">
+          <input class="in" type="text" id="name" placeholder="Full name" aria-label="Full name" required autocomplete="name">
+          <input class="in" type="email" id="email" placeholder="Email address" aria-label="Email address" required autocomplete="email">
+        </div>
+        <textarea class="in" id="msg" placeholder="Your message" aria-label="Your message" required></textarea>
+        <button class="send" type="submit" id="send" disabled><svg class="ico"><use href="#i-send"/></svg><span>Send message</span></button>
+        <p class="note">This opens your email app with the message ready to send.</p>
+      </form>
+    </article>
+  </div>
+</main>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('[data-tab]'), names=['about','resume','project','contact'];
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(names.indexOf(h)<0) h='about';
+    names.forEach(function(n){document.getElementById('p-'+n).classList.toggle('on',n===h)});
+    tabs.forEach(function(b){b.classList.toggle('on',b.dataset.tab===h)});
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.tab;window.scrollTo({top:0})})});
+  window.addEventListener('hashchange',show); show();
+
+  var sb=document.getElementById('sidebar'), mb=document.getElementById('moreBtn');
+  mb.addEventListener('click',function(){var o=sb.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+
+  var f=document.getElementById('form'), s=document.getElementById('send');
+  f.addEventListener('input',function(){s.disabled=!f.checkValidity()});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('name').value.trim(), m=document.getElementById('msg').value.trim(), a=document.getElementById('email').value.trim();
+    window.location.href='mailto:poolamanojkumar524@hotmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+' ('+a+')');
+  });
+})();
+</script>
+</body>
+</html>
+```
